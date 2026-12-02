@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nmaudiowerks.example/eqp/manifest-v0.json",
+  "title": "EQP unit manifest, versions 0 and 1",
+  "type": "object",
+  "required": ["eqp", "id", "name", "vendor", "version", "kind", "form", "jacks", "params"],
+  "additionalProperties": false,
+  "properties": {
+    "eqp": { "enum": [0, 1], "description": "The spec version the unit was built against: 0, or 1 (MIDI out, CC). A host refuses a unit newer than itself." },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+){2,}$", "description": "Reverse-domain, unique, never changes." },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "vendor": { "type": "string", "minLength": 1, "maxLength": 40, "description": "A fictional maker for units that model hardware." },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "kind": { "enum": ["effect", "instrument", "utility", "host"] },
+    "use": { "enum": ["send", "insert"], "description": "(v1) Where the unit is meant to sit: on an aux send (send) or on a channel insert (insert). Optional; a unit that sets it says eqp 1." },
+    "category": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["synth", "fx", "dynamics", "sampler", "sequencer", "drum-machine", "utility"] }, "description": "(eqp 1) What it is, for placement: drum-machine may go in the drum rack. Being clocked is sync's, not sequencer's." },
+    "form": {
+      "oneOf": [
+        { "type": "object", "required": ["rack"], "additionalProperties": false, "properties": { "rack": { "type": "integer", "minimum": 1, "maximum": 8 } } },
+        { "type": "object", "required": ["desk"], "additionalProperties": false, "properties": {
+          "desk": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 3, "description": "Width and depth in mm, and (eqp 1) optionally the height." },
+          "stackable": { "type": "boolean", "description": "(eqp 1) It can carry another unit on top (a keyboard shelf's free-standing stacks)." },
+          "place": { "enum": ["keyboard"], "description": "(eqp 1) keyboard: it goes on a keyboard shelf, never in a rack. Omitted: an ordinary desk unit." } } }
+      ]
+    },
+    "jacks": {
+      "type": "array",
+      "allOf": [
+        { "type": "array", "contains": { "type": "object", "properties": { "dir": { "const": "in" } }, "required": ["dir"] }, "minContains": 0, "maxContains": 16 },
+        { "type": "array", "contains": { "type": "object", "properties": { "dir": { "const": "out" } }, "required": ["dir"] }, "minContains": 0, "maxContains": 16 }
+      ],
+      "items": {
+        "type": "object",
+        "required": ["id", "dir"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9 ._-]{1,16}$", "description": "The label on the patchbay." },
+          "dir": { "enum": ["in", "out"] },
+          "role": { "enum": ["audio", "sidechain"], "default": "audio" },
+          "normal": { "const": "mix", "description": "Outputs only: when patched, the signal leaves the unit's main mix." }
+        }
+      }
+    },
+    "params": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "min", "max", "default"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_.]{1,32}$" },
+          "name": { "type": "string" },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "default": { "type": "number" },
+          "unit": { "type": "string" },
+          "curve": { "enum": ["lin", "log", "step"], "default": "lin" },
+          "labels": { "type": "array", "items": { "type": "string" }, "description": "For step params: one label per value from min." }
+        }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "file",
+          "bytes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 ._-]{1,16}$",
+            "description": "The sample's name inside the unit (same characters as a jack id). Unique within the unit."
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)(?!.*//)(?!.*(^|/)\\.)[A-Za-z0-9 ._/-]{1,120}\\.(wav|aif|aiff)$",
+            "description": "Path of the sound file RELATIVE to the package's samples/ folder (<unit>.eqp/samples/<file>); the host reads it from disk at load. Forward slashes only; no absolute path, no \"..\", no empty or dot-leading segment, no backslash. The extension is lower case: .wav, .aif or .aiff."
+          },
+          "rate": {
+            "type": "integer",
+            "minimum": 8000,
+            "maximum": 192000,
+            "description": "Sample rate of the file in Hz. Optional; when given, the host checks it against the file and refuses the unit on a mismatch. A unit that needs the rate declares it."
+          },
+          "channels": {
+            "enum": [
+              1,
+              2
+            ],
+            "description": "Channels in the file: 1 or 2. Optional; when given, the host checks it against the file. A unit that needs it declares it (frames = bytes / (4 x channels))."
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 268435456,
+            "multipleOf": 4,
+            "description": "REQUIRED. Size in bytes of the RAM region the unit reserves for this sample = the decoded size: frames x channels x 4 (32-bit float PCM, interleaved, at the file's own rate). The host checks the decoded file against it and refuses the unit if it does not fit. A multiple of 4, at most 256 MiB (all sound data together counts against the 64 MiB memory cap)."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the FILE (not the decoded data), 64 lower-case hex digits. Optional; when given, the host checks it and refuses the unit on a mismatch."
+          }
+        }
+      },
+      "description": "(v1) Sound data a unit uses (a sampler's sounds) lives in SEPARATE files under the package's samples/ folder and is listed here; it is never embedded in the unit's code file (unit.js or .wasm). At most 256 samples. A unit that sets it says eqp 1. Loading (decided by Nick, Nov 28 2026, 9:49 PM ET, Option A): the host reads and decodes every file to 32-bit float PCM, interleaved, at the file's rate, and copies it into a region the module reserved (size = bytes) after eqp_create and before the first process block; playback reads RAM only. See sdk/EQP-Protocol-EQP1-addendum.md, section 6."
+    },
+    "midi": { "type": "object", "additionalProperties": false, "properties": { "in": { "type": "boolean" }, "out": { "type": "boolean", "description": "It sends MIDI (eqp 1: the host passes a midi_out buffer)" }, "cc": { "type": "boolean", "description": "(eqp 1) It takes CC events; without it the host sends none" }, "thru": { "type": "boolean", "description": "(eqp 1) A MIDI THRU jack on the MIDI patching page (the host provides THRU). Default true when in is true; false: none." } } },
+    "sync": { "type": "array", "items": { "enum": ["din", "midi-clock", "smpte"] } },
+    "latency": { "type": "integer", "minimum": 0, "default": 0 },
+    "tail": { "type": "number", "minimum": 0, "default": 0, "description": "Seconds of output after the input stops." }
+  }
+}

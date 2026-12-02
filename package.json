@@ -1,0 +1,11 @@
+{
+  "name": "oldtools-eqps",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/eqp-validate.mjs",
+    "manifest-check": "node tools/eqp-manifest-json.mjs --check"
+  }
+}
