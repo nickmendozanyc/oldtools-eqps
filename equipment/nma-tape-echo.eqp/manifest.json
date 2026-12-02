@@ -1,0 +1,80 @@
+{
+  "eqp": 0,
+  "id": "com.nmaudiowerks.nma-tape-echo",
+  "name": "Tape Echo TE-1",
+  "vendor": "NMA",
+  "version": "1.0.0",
+  "kind": "effect",
+  "form": {
+    "rack": 1
+  },
+  "jacks": [
+    {
+      "id": "IN",
+      "dir": "in"
+    },
+    {
+      "id": "L",
+      "dir": "out"
+    },
+    {
+      "id": "R",
+      "dir": "out"
+    }
+  ],
+  "params": [
+    {
+      "id": "time",
+      "name": "Time",
+      "min": 40,
+      "max": 800,
+      "default": 300,
+      "unit": "ms",
+      "curve": "log"
+    },
+    {
+      "id": "repeats",
+      "name": "Repeats",
+      "min": 0,
+      "max": 0.95,
+      "default": 0.4
+    },
+    {
+      "id": "tone",
+      "name": "Tone",
+      "min": 500,
+      "max": 8000,
+      "default": 3000,
+      "unit": "Hz",
+      "curve": "log"
+    },
+    {
+      "id": "wow",
+      "name": "Wow",
+      "min": 0,
+      "max": 1,
+      "default": 0.2
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "min": 0,
+      "max": 1,
+      "default": 0.35
+    },
+    {
+      "id": "bypass",
+      "name": "Bypass",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "curve": "step",
+      "labels": [
+        "IN",
+        "OUT"
+      ]
+    }
+  ],
+  "latency": 0,
+  "tail": 4
+}

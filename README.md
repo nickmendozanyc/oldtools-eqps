@@ -4,7 +4,7 @@ EQPs (equipment units) for **OldTools (80s Edition)** by NMAudiowerks, kept here
 
 | EQP | Kind | Jacks | Version | Validator |
 | --- | --- | --- | --- | --- |
-| (none yet) | | | | |
+| [NMA Tape Echo TE-1](equipment/nma-tape-echo.eqp/) | effect, 1U | `IN` in; `L`, `R` out | 1.0.0 | PASS (6 of 6) |
 
 ## Layout
 
