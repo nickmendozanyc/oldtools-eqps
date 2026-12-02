@@ -1,0 +1,108 @@
+{
+  "eqp": 0,
+  "id": "com.nmaudiowerks.nma-undertow",
+  "name": "Undertow UB-1",
+  "vendor": "NMA",
+  "version": "1.0.0",
+  "kind": "instrument",
+  "form": {
+    "desk": [
+      420,
+      230
+    ]
+  },
+  "jacks": [
+    {
+      "id": "OUT",
+      "dir": "out"
+    }
+  ],
+  "params": [
+    {
+      "id": "wave",
+      "name": "Waveform",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "curve": "step",
+      "labels": [
+        "SAW",
+        "SQUARE"
+      ]
+    },
+    {
+      "id": "tune",
+      "name": "Tune",
+      "min": -12,
+      "max": 12,
+      "default": 0,
+      "unit": "st"
+    },
+    {
+      "id": "cutoff",
+      "name": "Cutoff",
+      "min": 40,
+      "max": 8000,
+      "default": 500,
+      "unit": "Hz",
+      "curve": "log"
+    },
+    {
+      "id": "reso",
+      "name": "Resonance",
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "envmod",
+      "name": "Env Mod",
+      "min": 0,
+      "max": 1,
+      "default": 0.55
+    },
+    {
+      "id": "decay",
+      "name": "Decay",
+      "min": 0.05,
+      "max": 2,
+      "default": 0.3,
+      "unit": "s",
+      "curve": "log"
+    },
+    {
+      "id": "glide",
+      "name": "Glide",
+      "min": 0,
+      "max": 0.5,
+      "default": 0.06,
+      "unit": "s"
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "min": 0,
+      "max": 1,
+      "default": 0.25
+    },
+    {
+      "id": "volume",
+      "name": "Volume",
+      "min": 0,
+      "max": 1,
+      "default": 0.8
+    },
+    {
+      "id": "bend",
+      "name": "Pitch Bend",
+      "min": -1,
+      "max": 1,
+      "default": 0
+    }
+  ],
+  "midi": {
+    "in": true
+  },
+  "latency": 0,
+  "tail": 0.1
+}

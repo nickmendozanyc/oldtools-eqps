@@ -1,0 +1,110 @@
+{
+ "eqp": 0,
+ "unit": "nmaundertow",
+ "size": [
+  420,
+  230
+ ],
+ "controls": [
+  {
+   "id": "wave",
+   "kind": "switch",
+   "param": "wave",
+   "move": {
+    "y": -1.2
+   }
+  },
+  {
+   "id": "tune",
+   "kind": "knob",
+   "param": "tune",
+   "min": -12,
+   "max": 12,
+   "default": 0,
+   "sweep": 300
+  },
+  {
+   "id": "glide",
+   "kind": "knob",
+   "param": "glide",
+   "min": 0,
+   "max": 0.5,
+   "default": 0.06,
+   "sweep": 300
+  },
+  {
+   "id": "cutoff",
+   "kind": "knob",
+   "param": "cutoff",
+   "min": 40,
+   "max": 8000,
+   "default": 500,
+   "sweep": 300,
+   "log": true
+  },
+  {
+   "id": "reso",
+   "kind": "knob",
+   "param": "reso",
+   "min": 0,
+   "max": 1,
+   "default": 0.55,
+   "sweep": 300
+  },
+  {
+   "id": "envmod",
+   "kind": "knob",
+   "param": "envmod",
+   "min": 0,
+   "max": 1,
+   "default": 0.55,
+   "sweep": 300
+  },
+  {
+   "id": "decay",
+   "kind": "knob",
+   "param": "decay",
+   "min": 0.05,
+   "max": 2,
+   "default": 0.3,
+   "sweep": 300,
+   "log": true
+  },
+  {
+   "id": "drive",
+   "kind": "knob",
+   "param": "drive",
+   "min": 0,
+   "max": 1,
+   "default": 0.25,
+   "sweep": 300
+  },
+  {
+   "id": "volume",
+   "kind": "knob",
+   "param": "volume",
+   "min": 0,
+   "max": 1,
+   "default": 0.8,
+   "sweep": 300
+  },
+  {
+   "id": "bend",
+   "kind": "bender",
+   "param": "bend",
+   "travel": 16.5
+  }
+ ],
+ "leds": [
+  "gate",
+  "power"
+ ],
+ "ledsBy": "id",
+ "displays": [
+  {
+   "id": "status",
+   "kind": "text"
+  }
+ ],
+ "statusFromUnit": true
+}

@@ -5,6 +5,7 @@ EQPs (equipment units) for **OldTools (80s Edition)** by NMAudiowerks, kept here
 | EQP | Kind | Jacks | Version | Validator |
 | --- | --- | --- | --- | --- |
 | [NMA Tape Echo TE-1](equipment/nma-tape-echo.eqp/) | effect, 1U | `IN` in; `L`, `R` out | 1.0.0 | PASS (6 of 6) |
+| [NMA Undertow UB-1](equipment/nma-undertow.eqp/) | instrument (bass synth), desk 420 × 230 mm, MIDI in | `OUT` out | 1.0.0 | PASS (6 of 6) |
 
 ## Layout
 
