@@ -1,6 +1,6 @@
 // Each package's manifest.json, from its unit.js (eqp 1, approved by Nick Nov 28 2026): the manifest as plain data, so a
 // host can validate and place a unit (EQP import) without running its code. One manifest, or an array of them for a
-// package with several models (the PCM 4x). The validator / tests check it matches unit.js, so it can never drift.
+// package with several models (the Lexman 4x). The validator / tests check it matches unit.js, so it can never drift.
 //   node eqp/tools/eqp-manifest-json.mjs            write manifest.json in every eqp/equipment/*.eqp
 //   node eqp/tools/eqp-manifest-json.mjs --check    exit 1 if any is missing or differs from its unit.js
 //   node eqp/tools/eqp-manifest-json.mjs path/to/x.eqp   one package (with or without --check)
